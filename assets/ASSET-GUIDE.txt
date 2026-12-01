@@ -1,0 +1,1 @@
+Place optimized GLB/GLTF models, product photography, compressed textures and licensed audio in the relevant folders. See README.md.
