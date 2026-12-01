@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b32">
+  <title>HIRIKETIYO — Virtual Coastal Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="loader-mark">H<span>.</span></div>
+    <p>PREPARING YOUR COASTAL EXPERIENCE</p>
+    <div class="load-track"><i id="load-bar"></i></div>
+  </div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="HIRIKETIYO home">HIRIKETIYO<span>®</span></a>
+    <nav class="desktop-nav">
+      <a href="#collections">COLLECTIONS</a>
+      <a href="#story">OUR COAST</a>
+      <button id="enter-nav" class="nav-enter">ENTER STORE <span>↗</span></button>
+    </nav>
+    <div class="nav-actions">
+      <button id="sound-toggle" class="icon-btn" aria-label="Toggle sound">◖</button>
+      <button id="cart-open" class="bag-btn" aria-label="Open shopping bag">BAG <span id="cart-count">0</span></button>
+      <button id="menu-toggle" class="menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-image"></div>
+      <div class="hero-grain"></div>
+      <div class="hero-content">
+        <p class="eyebrow">SRI LANKA · SOUTHERN COAST</p>
+        <h1>ENTER THE<br><em>COASTAL</em><br>EXPERIENCE.</h1>
+        <p class="hero-copy">Discover a new way to shop. Explore, interact and experience our collection inside an immersive virtual coastal boutique.</p>
+        <div class="hero-buttons">
+          <button id="enter-store" class="btn btn-light">ENTER VIRTUAL STORE <span>↗</span></button>
+          <a class="text-link" href="#collections">EXPLORE COLLECTION <span>↓</span></a>
+        </div>
+      </div>
+      <div class="hero-bottom"><span>05°58' N — 80°42' E</span><span>DISCOVER THE SOUTH. EXPERIENCE THE COAST.</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section id="collections" class="collections section-pad">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">THE HIRIKETIYO EDIT</p><h2>Made for the <em>in-between.</em></h2></div>
+        <p>Easy days. Salt air. Long afternoons.<br>Objects inspired by life on the southern coast.</p>
+      </div>
+      <div class="collection-grid">
+        <button class="collection-card card-large" data-category="T-shirts"><span class="collection-photo tee-photo"></span><span class="collection-label"><small>01 / EVERYDAY UNIFORM</small><b>THE T-SHIRT EDIT ↗</b></span></button>
+        <button class="collection-card" data-category="Beachwear"><span class="collection-photo beach-photo"></span><span class="collection-label"><small>02 / SALT & SUN</small><b>BEACHWEAR ↗</b></span></button>
+        <button class="collection-card" data-category="Accessories"><span class="collection-photo cap-photo"></span><span class="collection-label"><small>03 / THE FINISHING TOUCH</small><b>ACCESSORIES ↗</b></span></button>
+      </div>
+    </section>
+
+    <section id="story" class="story">
+      <div class="story-image"></div><div class="story-copy"><p class="eyebrow">ROOTED IN THE SOUTH</p><h2>A slower kind<br>of <em>somewhere.</em></h2><p>HIRIKETIYO takes its cues from the rhythm of Sri Lanka’s southern coastline — warm timber, open skies, ocean greens and the freedom of days without a plan.</p><p class="story-sign">DISCOVER THE SOUTH. EXPERIENCE THE COAST.</p></div>
+    </section>
+  </main>
+
+  <section id="virtual-store" class="store hidden" aria-label="3D virtual store">
+    <div class="store-topline"><div><span class="live-dot"></span> VIRTUAL BOUTIQUE <small> / SOUTHERN COAST, SRI LANKA</small></div><button id="exit-store">← EXIT STORE</button></div>
+    <div id="scene-wrap"><canvas id="store-canvas"></canvas></div>
+    <div class="store-hud">
+      <div class="hud-left"><span class="hud-kicker">EXPLORE THE SPACE</span><strong>Find your coastal uniform.</strong><small id="control-hint">W A S D to move · Mouse to look · Click an item to inspect</small></div>
+      <div class="hud-right"><button id="mode-toggle" class="hud-button">2D SHOPPING MODE</button><button id="fullscreen" class="hud-button">⛶ FULLSCREEN</button></div>
+    </div>
+    <div class="category-pills"><button class="active" data-filter="All">ALL</button><button data-filter="T-shirts">T-SHIRTS</button><button data-filter="Beachwear">BEACHWEAR</button><button data-filter="Accessories">ACCESSORIES</button></div>
+    <div class="mobile-controls"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div>
+    <div class="store-note">DEMO ENVIRONMENT · SAMPLE ITEMS ARE NOT AVAILABLE FOR PURCHASE</div>
+  </section>
+
+  <div id="product-modal" class="product-modal hidden">
+    <button id="product-close" class="modal-close" aria-label="Close">×</button>
+    <div class="product-visual"><div id="product-preview"></div><span class="demo-tag">CONCEPT ITEM · NOT FOR SALE</span></div>
+    <div class="product-info"><p class="eyebrow dark" id="product-category">HIRIKETIYO / COLLECTION</p><h2 id="product-name">Coastal Essential Tee</h2><p id="product-description">A relaxed silhouette inspired by slow days on the southern coast.</p><div class="product-price" id="product-price">LKR 0</div><div class="option-label">SELECT SIZE</div><div class="size-options"><button class="selected">S</button><button>M</button><button>L</button><button>XL</button></div><p class="demo-warning">This is a visual prototype. Product, price and stock details are placeholders.</p><button id="add-cart" class="btn btn-dark" disabled>ADD TO BAG — DEMO ONLY</button><button id="return-shelf" class="return-link">↶ RETURN TO DISPLAY</button></div>
+  </div>
+
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-head"><div><p class="eyebrow dark">YOUR SELECTION</p><h2>Shopping bag <span id="drawer-count">(0)</span></h2></div><button id="cart-close" class="modal-close">×</button></div>
+    <div id="cart-items" class="cart-items"><div class="empty-cart">Your bag is waiting.<br><small>Explore the virtual store to discover the collection.</small></div></div>
+    <div class="cart-foot"><div class="cart-total"><span>DEMO SUBTOTAL</span><b id="cart-total">LKR 0</b></div><p>Demo items only. Checkout and payments are not enabled.</p><button class="btn btn-dark" disabled>CHECKOUT UNAVAILABLE</button></div>
+  </aside>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
